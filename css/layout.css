@@ -1,0 +1,276 @@
+/* ============================================================================
+   Chronicles of Fate — Calm 2-Page Open Handbook Layout
+   Clean, spacious, beginner-friendly layout (No 3-column clutter!)
+   ============================================================================ */
+
+/* Top Book Leather Header */
+.topbar {
+  min-height: 50px;
+  padding: 6px 18px;
+  background: linear-gradient(180deg, #271b14, #1b120d);
+  border-bottom: 2px solid var(--dnd-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.45);
+  color: #f5ebd4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-crest {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0d797, #9e2219 72%);
+  border: 2px solid var(--dnd-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.brand-text h1 {
+  font-size: 17px;
+  line-height: 1.1;
+  color: #f6e1ad;
+}
+.brand-text span {
+  font-size: 11.5px;
+  color: #d9c5a0;
+}
+
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Header buttons & status badges styled with high contrast for dark leather bar */
+.topbar .btn {
+  background: rgba(255, 248, 232, 0.12);
+  border-color: rgba(201, 173, 106, 0.45);
+  color: #fbf3e0;
+}
+.topbar .btn:hover {
+  background: rgba(255, 248, 232, 0.22);
+  border-color: #f3d997;
+  color: #fff;
+}
+.topbar .badge {
+  background: rgba(246, 232, 198, 0.16);
+  border: 1px solid rgba(214, 184, 118, 0.65);
+  color: #f9ebc8;
+}
+.topbar .badge.badge-green {
+  background: rgba(48, 124, 79, 0.38);
+  border-color: #7ec498;
+  color: #e6faed;
+}
+
+.view-screen {
+  min-height: calc(100vh - 61px);
+}
+
+/* ---------------- LOBBY SCREEN (HANDBOOK COVER) ---------------- */
+.lobby-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.lobby-hero {
+  text-align: center;
+  padding: 36px 28px 30px;
+  margin-bottom: 22px;
+  border-top: 5px solid var(--dnd-red);
+  border-bottom: 4px solid var(--dnd-gold);
+}
+.lobby-hero h2 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin-bottom: 8px;
+}
+.lobby-hero p {
+  max-width: 660px;
+  margin: 0 auto 16px;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.lobby-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lobby-card h3 {
+  font-size: 18px;
+  border-bottom: 1.5px solid var(--dnd-gold);
+  padding-bottom: 6px;
+}
+.lobby-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------------- CHARACTER CREATOR WIZARD ---------------- */
+.creator-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+.creator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.creator-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.creator-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.step-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--bg-page);
+  border: 1px solid #cbb792;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.step-pill.active {
+  background: var(--dnd-red);
+  border-color: var(--dnd-red);
+  color: #fffaf0;
+}
+
+/* ---------------- TRUE OPEN HARDCOVER BOOK SPREAD (LMoP Style) ---------------- */
+.arena-spread {
+  max-width: 1460px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(480px, 1.28fr) minmax(420px, 1.02fr);
+  gap: 0;
+  padding: 12px 18px 14px;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+.arena-spread > .book-page:first-child {
+  border-radius: 6px 0 0 6px;
+  border-right: 1px solid #b9aa8d;
+  box-shadow:
+    inset -22px 0 28px -20px rgba(40, 24, 10, 0.34),
+    -4px 0 0 -1px #dfd6c3,
+    -7px 0 0 -2px #cbbda2,
+    -12px 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.arena-spread > .book-page:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: 1px solid #d5cab2;
+  box-shadow:
+    inset 22px 0 28px -20px rgba(40, 24, 10, 0.32),
+    4px 0 0 -1px #dfd6c3,
+    7px 0 0 -2px #cbbda2,
+    12px 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.book-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 20, 10, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 16px;
+}
+.modal-box {
+  width: 100%;
+  max-width: 660px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 4px solid var(--dnd-red);
+  animation: fadeSlideIn 0.16s ease;
+}
+.modal-head {
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--dnd-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-page-warm);
+}
+.modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+.modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid #dacaa9;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background: var(--bg-page-warm);
+}
+
+@media (max-width: 980px) {
+  .arena-spread {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+  .book-col {
+    min-height: 520px;
+  }
+  .creator-grid {
+    grid-template-columns: 1fr;
+  }
+}

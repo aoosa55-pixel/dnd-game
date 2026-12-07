@@ -1,0 +1,2895 @@
+/* ============================================================================
+   Chronicles of Fate — Handbook Page Components
+   Spacious, beginner-friendly Parchment UI (Story, Map, Character Sheet)
+   ============================================================================ */
+
+/* Page Header Bar — Quiet Book Running Head */
+.page-header {
+  padding: 8px 18px;
+  border-bottom: 1px solid #d2c4a6;
+  background: rgba(232, 223, 204, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.page-header h3 {
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px;
+}
+
+/* ---------------- RIGHT PAGE MAIN TABS (BOOKMARK TABS) ---------------- */
+.book-page-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 16px;
+  background: rgba(232, 223, 204, 0.65);
+  border-bottom: 1.5px solid var(--dnd-gold);
+  align-items: flex-end;
+}
+
+.book-tab-btn {
+  padding: 9px 16px 8px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.book-tab-btn:hover {
+  color: var(--dnd-red);
+}
+.book-tab-btn.active {
+  color: var(--dnd-red);
+  border-bottom-color: var(--dnd-red);
+  background: rgba(239, 234, 224, 0.7);
+}
+
+/* ---------------- LEFT PAGE: LMoP TORN-EDGE WATERCOLOR CHAPTER BANNER ---------------- */
+.scene-banner {
+  position: relative;
+  padding: 0;
+  border-bottom: none;
+  background: transparent;
+}
+.lmop-watercolor-strip {
+  height: 46px;
+  width: 100%;
+  background-color: #2a221d;
+  background-size: cover;
+  background-position: center top;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 74%, 95% 84%, 89% 76%, 82% 92%, 74% 96%,
+    64% 82%, 54% 93%, 44% 78%, 34% 90%, 24% 76%, 14% 91%, 6% 80%, 0% 88%
+  );
+  opacity: 0.96;
+}
+.lmop-chapter-head {
+  padding: 8px 22px 8px;
+  border-bottom: 1px solid rgba(198, 171, 108, 0.55);
+}
+.scene-banner .scene-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  color: var(--dnd-red);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+.scene-banner .scene-loc {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+#adventure-log,
+#dm-chronicle-feed,
+.chronicle-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.log-entry {
+  font-size: 15px;
+  line-height: 1.7;
+  animation: fadeSlideIn 0.2s ease;
+  white-space: normal;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   DM MESSAGES — Left-Aligned Warm Antique Ivory-Gold Card (Unmistakable DM!)
+   ============================================================================ */
+.log-entry.dm,
+.log-entry.dm-msg,
+.log-entry.chat-bubble.dm-msg {
+  align-self: flex-start;
+  max-width: 92%;
+  width: 100%;
+  position: relative;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, var(--chat-dm-bg-top) 0%, var(--chat-dm-bg) 100%);
+  border: 1px solid var(--chat-dm-border);
+  border-left: 4px solid var(--chat-dm-accent);
+  border-radius: 14px 14px 14px 3px;
+  color: var(--ink-main);
+  font-family: var(--font-serif-body);
+  font-size: 15px;
+  line-height: 1.75;
+  box-shadow: 0 2px 10px rgba(94, 28, 20, 0.08);
+}
+
+/* Explicit High-Contrast DM Header Row + "📜 Dungeon Master" Pill */
+.log-entry.dm .chat-meta,
+.log-entry.dm-msg .chat-meta,
+.log-entry.dm .log-sender,
+.log-entry.dm-msg .log-sender {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(184, 139, 59, 0.42);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--chat-dm-accent);
+}
+
+.dm-badge-label,
+span.dm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--chat-dm-badge-bg);
+  color: var(--chat-dm-badge-ink);
+  border: 1px solid var(--dnd-gold);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  box-shadow: 0 1px 4px rgba(94, 28, 20, 0.22);
+}
+
+/* Fallback if .chat-meta.dm-badge has no inner .dm-badge-label */
+.chat-meta.dm-badge:not(:has(.dm-badge-label)) {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border-bottom: none;
+  background: var(--chat-dm-badge-bg);
+  color: var(--chat-dm-badge-ink);
+  border: 1px solid var(--dnd-gold);
+  box-shadow: 0 1px 4px rgba(94, 28, 20, 0.22);
+}
+
+.log-entry.dm .chat-time,
+.log-entry.dm-msg .chat-time {
+  color: #7c684d;
+  font-weight: 500;
+  font-size: 11px;
+  font-family: var(--font-body);
+}
+
+.log-entry.dm .chat-body,
+.log-entry.dm-msg .chat-body,
+.log-entry.dm .log-body,
+.log-entry.dm-msg .log-body {
+  color: var(--ink-main);
+}
+
+.log-entry.dm.dm-thinking,
+.log-entry.dm-msg.dm-thinking {
+  opacity: 0.88;
+  font-style: italic;
+  border-style: dashed;
+  border-left: 4px solid var(--dnd-gold-dark);
+}
+
+/* SIGNATURE LMoP READ-ALOUD BOX (2px vertical burgundy rails + 4 corner pins + Drop Cap) */
+.read-aloud,
+.log-entry.dm.read-aloud,
+.log-entry.dm-msg.read-aloud,
+.log-entry.chat-bubble.dm-msg.read-aloud {
+  position: relative;
+  padding: 13px 18px;
+  margin: 4px 2px;
+  background: var(--bg-readaloud);
+  border-left: 2px solid #7b1f1a;
+  border-right: 2px solid #7b1f1a;
+  border-top: 1px solid rgba(198, 171, 108, 0.45);
+  border-bottom: 1px solid rgba(198, 171, 108, 0.45);
+  border-radius: 0;
+  color: var(--ink-main);
+  font-family: var(--font-serif-body);
+  font-size: 15px;
+  line-height: 1.76;
+  box-shadow: 0 2px 10px rgba(94, 28, 20, 0.08);
+}
+.read-aloud::before,
+.read-aloud::after,
+.log-entry.dm.read-aloud::before,
+.log-entry.dm.read-aloud::after,
+.log-entry.dm-msg.read-aloud::before,
+.log-entry.dm-msg.read-aloud::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 6px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 3px 3px, #7b1f1a 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 3px) 3px, #7b1f1a 2.6px, transparent 3px);
+}
+.read-aloud::before,
+.log-entry.dm.read-aloud::before,
+.log-entry.dm-msg.read-aloud::before { top: -3px; }
+.read-aloud::after,
+.log-entry.dm.read-aloud::after,
+.log-entry.dm-msg.read-aloud::after { bottom: -3px; }
+
+/* Authentic Book Drop Cap on Opening DM Narration & Read-Aloud */
+.log-entry.dm.opening-hook .log-body::first-letter,
+.log-entry.dm.opening-hook .chat-body::first-letter,
+.log-entry.dm-msg.opening-hook .chat-body::first-letter,
+.read-aloud.opening-hook::first-letter,
+.log-entry.opening-hook .read-aloud::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 38px;
+  line-height: 0.9;
+  padding: 2px 7px 0 0;
+  color: var(--chat-dm-accent);
+  font-weight: 700;
+}
+
+/* ============================================================================
+   PLAYER MESSAGES — Right-Aligned Per-Hero Color Chat Bubbles (Option A)
+   ============================================================================ */
+.log-entry.player,
+.log-entry.player-msg,
+.log-entry.chat-bubble.player-msg {
+  --hero-bg-top: var(--chat-player-bg-top);
+  --hero-bg: var(--chat-player-bg);
+  --hero-border: var(--chat-player-border);
+  --hero-accent: var(--chat-player-accent);
+  --hero-ink: var(--chat-player-ink);
+  --hero-strong: #103242;
+  --hero-speaker: #224856;
+  --hero-time: #4d6e7b;
+  --hero-pill-bg: rgba(44, 83, 100, 0.14);
+  --hero-pill-border: rgba(44, 83, 100, 0.38);
+  --hero-pill-ink: #193d4b;
+
+  align-self: flex-end;
+  max-width: 82%;
+  width: fit-content;
+  min-width: 180px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg) 100%);
+  border: 1.5px solid var(--hero-border);
+  border-right: 4px solid var(--hero-accent);
+  border-radius: 14px 14px 3px 14px;
+  color: var(--hero-ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.62;
+  box-shadow: 0 2px 8px rgba(23, 42, 51, 0.1);
+}
+
+/* Per-Hero 4-Color Party Palette (Distinct from Warm Ivory/Burgundy DM Cards) */
+.log-entry.player-msg.hero-color-0 {
+  --hero-bg-top: #edf4f7;
+  --hero-bg: #e6eff2;
+  --hero-border: #3b6978;
+  --hero-accent: #2c5364;
+  --hero-ink: #172a33;
+  --hero-strong: #103242;
+  --hero-speaker: #224856;
+  --hero-time: #4d6e7b;
+  --hero-pill-bg: rgba(44, 83, 100, 0.14);
+  --hero-pill-border: rgba(44, 83, 100, 0.38);
+  --hero-pill-ink: #193d4b;
+}
+
+.log-entry.player-msg.hero-color-1 {
+  --hero-bg-top: #f2f1fa;
+  --hero-bg: #eceaf6;
+  --hero-border: #5d548e;
+  --hero-accent: #443b73;
+  --hero-ink: #201b3a;
+  --hero-strong: #1c1442;
+  --hero-speaker: #3a3166;
+  --hero-time: #5c5482;
+  --hero-pill-bg: rgba(68, 59, 115, 0.13);
+  --hero-pill-border: rgba(93, 84, 142, 0.42);
+  --hero-pill-ink: #2f2759;
+}
+
+.log-entry.player-msg.hero-color-2 {
+  --hero-bg-top: #eef6f0;
+  --hero-bg: #e7f1ea;
+  --hero-border: #3f7256;
+  --hero-accent: #2b5740;
+  --hero-ink: #162c20;
+  --hero-strong: #103320;
+  --hero-speaker: #244a36;
+  --hero-time: #496d59;
+  --hero-pill-bg: rgba(43, 87, 64, 0.13);
+  --hero-pill-border: rgba(63, 114, 86, 0.4);
+  --hero-pill-ink: #1b422e;
+}
+
+.log-entry.player-msg.hero-color-3 {
+  --hero-bg-top: #f8f1f5;
+  --hero-bg: #f3eaf0;
+  --hero-border: #804d6c;
+  --hero-accent: #613450;
+  --hero-ink: #2f1826;
+  --hero-strong: #3a132c;
+  --hero-speaker: #542c44;
+  --hero-time: #785168;
+  --hero-pill-bg: rgba(97, 52, 80, 0.13);
+  --hero-pill-border: rgba(128, 77, 108, 0.42);
+  --hero-pill-ink: #4a233b;
+}
+
+.log-entry.player-msg.mode-question {
+  border-top-style: dashed;
+  border-left-style: dashed;
+  border-bottom-style: dashed;
+}
+
+.log-entry.player .chat-meta,
+.log-entry.player-msg .chat-meta,
+.log-entry.player .log-sender,
+.log-entry.player-msg .log-sender {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--hero-speaker);
+}
+
+.log-entry.player .chat-meta .chat-speaker,
+.log-entry.player-msg .chat-meta .chat-speaker {
+  color: var(--hero-speaker);
+  font-weight: 700;
+}
+
+.log-entry.player .chat-meta .chat-mode-pill,
+.log-entry.player-msg .chat-meta .chat-mode-pill,
+.log-entry.player-msg .chat-meta .badge,
+.log-entry.player-msg .chat-meta .intent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--hero-pill-bg);
+  border: 1px solid var(--hero-pill-border);
+  color: var(--hero-pill-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.log-entry.player .chat-time,
+.log-entry.player-msg .chat-time {
+  color: var(--hero-time);
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.log-entry.player .chat-body,
+.log-entry.player-msg .chat-body,
+.log-entry.player .log-body,
+.log-entry.player-msg .log-body {
+  color: var(--hero-ink);
+  text-align: left;
+}
+.log-entry.player-msg .chat-body strong,
+.log-entry.player .log-body strong {
+  color: var(--hero-strong) !important;
+}
+
+/* ============================================================================
+   DICE ROLLS & SYSTEM NOTICES — Compact Centered Ledger Cards
+   ============================================================================ */
+.log-entry.dice,
+.log-entry.roll {
+  align-self: center;
+  max-width: 88%;
+  width: fit-content;
+  min-width: 240px;
+  padding: 7px 14px;
+  background: linear-gradient(180deg, #f3ecda 0%, #eae0c8 100%);
+  border: 1px solid #cbb587;
+  border-left: 3.5px solid var(--dnd-gold-dark);
+  border-right: 3.5px solid var(--dnd-gold-dark);
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #2b2217;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(56, 40, 16, 0.08);
+}
+.log-entry.dice .log-sender,
+.log-entry.roll .log-sender,
+.log-entry.dice .chat-meta,
+.log-entry.roll .chat-meta {
+  justify-content: center;
+  gap: 8px;
+  color: #6b4c1c;
+  font-size: 11.5px;
+  margin-bottom: 2px;
+}
+
+/* System / DM Table Note */
+.log-entry.system {
+  align-self: center;
+  max-width: 92%;
+  width: fit-content;
+  padding: 6px 14px;
+  background: rgba(226, 235, 222, 0.78);
+  border: 1px solid #adc2a4;
+  border-left: 3.5px solid var(--emerald);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1d3b29;
+}
+
+.log-sender {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--dnd-red);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Iconic Bottom Curved Gold Page Footer (Pages 6, 14, 57) */
+.book-page-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 20px 6px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #968158;
+  background: linear-gradient(180deg, transparent, rgba(198, 171, 108, 0.14));
+  border-top: 1px solid rgba(198, 171, 108, 0.5);
+}
+.book-page-footer .page-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8a703e;
+}
+
+/* Choices Box */
+.choices-box {
+  padding: 12px 16px;
+  border-top: 2px solid var(--dnd-gold);
+  background: var(--bg-page-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.choices-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dnd-red);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 13px;
+  font-size: 14.5px;
+  background: #fffdf8;
+  border: 1.5px solid #cbb792;
+  color: var(--ink-main);
+}
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--dnd-red);
+  background: #fff8ea;
+}
+
+.dm-input-bar {
+  padding: 10px 14px;
+  border-top: 1px solid #dacaa9;
+  display: flex;
+  gap: 8px;
+  background: #f0e6cf;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.dm-input-bar input { flex: 1; }
+
+/* ---------------- RIGHT PAGE: MAP & BEGINNER COMBAT ---------------- */
+.tab-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.initiative-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  overflow-x: auto;
+  background: var(--bg-page-warm);
+  border-bottom: 1px solid #dccca9;
+  min-height: 48px;
+}
+/* Note: .init-card rules are defined cleanly in the Auto Read-Only Initiative Block section below */
+
+.map-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ebe1ca;
+  position: relative;
+  overflow: auto;
+  padding: 12px;
+}
+
+#battle-canvas {
+  border: 3px solid var(--dnd-red);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(56, 36, 16, 0.25);
+  cursor: pointer;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: rgba(250, 246, 235, 0.94);
+  border: 1px solid #c9b591;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+/* Simplified Beginner Turn Controls */
+.action-hotbar {
+  padding: 12px 16px;
+  border-top: 2px solid var(--dnd-gold);
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.turn-resource-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resource-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.res-orb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.res-orb.action { background: var(--emerald-soft); color: var(--emerald); border-color: #8cc9a8; }
+.res-orb.bonus { background: var(--amber-soft); color: var(--amber); border-color: #dfba8d; }
+.res-orb.move { background: var(--arcane-soft); color: var(--arcane); border-color: #9bb8e8; }
+.res-orb.spent { opacity: 0.35; filter: grayscale(0.8); }
+
+.hotbar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hotbar-btn {
+  padding: 8px 13px;
+  font-size: 14px;
+  border-radius: 6px;
+  background: #fffdf8;
+  border: 1.5px solid #bfa982;
+  color: var(--ink-main);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+.hotbar-btn:hover:not(:disabled) {
+  border-color: var(--dnd-red);
+  background: #fff8ea;
+}
+.hotbar-btn.selected {
+  border-color: var(--dnd-red);
+  background: var(--dnd-red);
+  color: #fffaf0;
+  box-shadow: 0 3px 10px rgba(88, 24, 13, 0.25);
+}
+.hotbar-btn.spell-btn:not(.selected) {
+  border-color: #85a9e3;
+  background: var(--arcane-soft);
+  color: var(--arcane);
+}
+
+/* Collapsible Extra Actions & Dice */
+.extra-drawer {
+  border-top: 1px dashed #d3c2a1;
+  padding-top: 8px;
+  font-size: 13px;
+}
+.extra-drawer summary {
+  cursor: pointer;
+  color: var(--ink-muted);
+  font-weight: 600;
+  user-select: none;
+}
+.extra-drawer-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ---------------- RIGHT PAGE: HANDBOOK CHARACTER SHEET ---------------- */
+.party-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  background: var(--bg-page-warm);
+  border-bottom: 1px solid #dccca9;
+}
+.party-tab {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbb792;
+  background: #fffdf8;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.party-tab.active {
+  background: var(--dnd-red);
+  border-color: var(--dnd-red);
+  color: #fffaf0;
+}
+
+.sheet-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-statblock);
+  border-top: 3px solid var(--dnd-red);
+  border-bottom: 2px solid var(--dnd-gold);
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.sheet-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid var(--dnd-gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.sheet-identity h4 {
+  font-size: 18px;
+  color: var(--dnd-red);
+}
+.sheet-identity .sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* Roll Mode Bar */
+.roll-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  background: var(--bg-page-warm);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #d5c5a3;
+}
+.mode-opt {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mode-opt.active.normal { background: #fffdf8; color: var(--dnd-red); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.mode-opt.active.adv { background: var(--emerald); color: #fff; }
+.mode-opt.active.dis { background: var(--danger); color: #fff; }
+
+/* Vitals Row */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vital-card {
+  background: #fffdf8;
+  border: 1.5px solid #d2c1a0;
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+  text-align: center;
+}
+.vital-val {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--dnd-red);
+  line-height: 1.1;
+}
+.vital-lbl {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.hp-bar-wrap {
+  background: #fffdf8;
+  border: 1.5px solid #d2c1a0;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.hp-bar-track {
+  height: 12px;
+  background: #ebd8d5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b82921, #df483d);
+  transition: width 0.25s ease;
+}
+
+/* 6 Ability Score Boxes */
+.abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+@media (max-width: 1180px) {
+  .abilities-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.ability-box {
+  background: var(--bg-statblock);
+  border: 1.5px solid #cbb792;
+  border-top: 3px solid var(--dnd-red);
+  border-radius: var(--radius-sm);
+  padding: 7px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.ability-box:hover {
+  border-color: var(--dnd-red);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(88, 24, 13, 0.14);
+}
+.ability-box .ab-short {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--dnd-red);
+  font-weight: 700;
+}
+.ability-box .ab-th {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.ability-box .ab-mod {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-main);
+  line-height: 1.15;
+}
+.ability-box .ab-score {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #ede3cc;
+  border: 1px solid #cbb792;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Sheet Subtabs */
+.sheet-subtabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.sheet-subtab {
+  flex: 1;
+  padding: 7px 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cbb792;
+  background: var(--bg-page-warm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.sheet-subtab.active {
+  background: var(--dnd-red);
+  border-color: var(--dnd-red);
+  color: #fffaf0;
+}
+
+/* Skill Rows (Handbook Table Style) */
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #fffdf8;
+  border: 1px solid #e1d5bc;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.12s ease;
+}
+.skill-row:nth-child(even) {
+  background: var(--bg-table-alt);
+}
+.skill-row:hover {
+  border-color: var(--dnd-red);
+  background: #fff7e4;
+}
+.skill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dnd-red);
+  display: inline-block;
+  margin-right: 7px;
+}
+.skill-dot.prof { background: var(--dnd-red); }
+.skill-dot.exp { background: var(--arcane); border-color: var(--arcane); }
+
+/* Cards */
+.mini-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  border: 1px solid #d9cba9;
+  margin-bottom: 8px;
+}
+.mini-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.mini-card-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--dnd-red);
+}
+.mini-card-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Spell Slots */
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--arcane-soft);
+  border: 1px solid #a8c2eb;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  color: var(--arcane);
+  font-weight: 600;
+}
+.slot-pip {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  margin: 0 4px;
+  border: 1.5px solid var(--arcane);
+  background: var(--arcane);
+}
+.slot-pip.empty {
+  background: transparent;
+  opacity: 0.35;
+}
+
+/* Character Creator Cards */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.option-card {
+  padding: 13px;
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  border: 1.5px solid #d3c2a1;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.option-card:hover {
+  border-color: var(--dnd-red);
+  transform: translateY(-1px);
+}
+.option-card.selected {
+  border-color: var(--dnd-red);
+  background: var(--bg-callout);
+  box-shadow: 0 3px 12px rgba(88, 24, 13, 0.15);
+}
+
+/* Floating Animated Dice Toast */
+.dice-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  min-width: 260px;
+  max-width: 420px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 3px solid var(--dnd-red);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+  animation: diceSpin 0.35s ease;
+  pointer-events: none;
+}
+.dice-toast.crit {
+  border-color: #b5821b;
+  background: #fff8e1;
+}
+.dice-toast.fumble {
+  border-color: var(--danger);
+  background: #fff0f0;
+}
+.dice-big-num {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--dnd-red);
+  line-height: 1;
+  margin: 4px 0;
+}
+.dice-toast-label { font-size: 13.5px; color: var(--ink-muted); font-weight: 600; }
+.dice-toast-detail { font-size: 13px; color: var(--ink-main); }
+
+/* Quick Dice Chips */
+.dice-tray { display: flex; gap: 5px; flex-wrap: wrap; }
+.die-chip {
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #fffdf8;
+  border: 1px solid #bfa982;
+  color: var(--dnd-red);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.die-chip:hover {
+  background: var(--dnd-red);
+  color: #fff;
+}
+
+/* Room Share Pill in Topbar */
+.room-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 248, 232, 0.14);
+  border: 1px solid var(--dnd-gold);
+  font-size: 12.5px;
+  color: #f8e5b8;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   3-Mode DM Switcher Cards & Memory Preview (Approach C)
+   ============================================================================ */
+.dm-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.dm-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #d4c4a1;
+  background: #fffdf7;
+  cursor: pointer;
+  font-family: var(--font-body);
+  color: var(--ink-main);
+  transition: all 0.14s ease;
+}
+.dm-mode-card:hover {
+  border-color: var(--dnd-gold);
+  background: #fff8e8;
+}
+.dm-mode-card.active {
+  border-color: var(--dnd-red);
+  background: #fdf2e6;
+  box-shadow: 0 0 0 2px rgba(88, 24, 13, 0.14);
+}
+.dm-mode-icon {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.dm-mode-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--dnd-red);
+}
+.dm-mode-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.memory-preview-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #fffdf8;
+  border: 1px solid #cbb792;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: var(--ink-main);
+}
+@media (max-width: 600px) {
+  .dm-mode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   Creative Tabletop Composer, Party Action Queue & Collapsible Ideas
+   ============================================================================ */
+.creative-composer {
+  padding: 10px 14px 12px;
+  background: linear-gradient(180deg, #f3e9d2, #eadcc0);
+  border-top: 2px solid var(--dnd-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.composer-speaker {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #b8985a;
+  background: #fffaf0;
+  color: var(--dnd-red);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.composer-speaker:hover {
+  background: #fff2d6;
+}
+.intent-pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.intent-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbb792;
+  background: rgba(255, 253, 248, 0.75);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.12s ease;
+}
+.intent-pill:hover {
+  border-color: var(--dnd-red);
+  color: var(--dnd-red);
+}
+.intent-pill.active {
+  background: var(--dnd-red);
+  border-color: var(--dnd-red);
+  color: #fffaf0;
+}
+.queue-toggle-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #8a6c3c;
+  background: #fffdf7;
+  color: #5b411d;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.queue-toggle-btn.is-queue {
+  background: #2f5e42;
+  border-color: #244a33;
+  color: #f4fff7;
+}
+.composer-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.composer-row textarea {
+  flex: 1;
+  min-height: 54px;
+  max-height: 110px;
+  resize: vertical;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #bfa77a;
+  background: #fffdf8;
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.composer-row textarea:focus {
+  outline: none;
+  border-color: var(--dnd-red);
+  box-shadow: 0 0 0 2px rgba(88, 24, 13, 0.14);
+}
+.composer-send-btn {
+  min-width: 96px;
+  font-weight: 700;
+  align-self: stretch;
+}
+
+/* Party Action Queue Box */
+.party-queue-box {
+  padding: 9px 14px;
+  background: #eef4e6;
+  border-top: 1.5px solid #9ab688;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.party-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #284b2e;
+}
+.party-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.queue-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #fffdf8;
+  border: 1px solid #c4d4b6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.queue-item-remove {
+  border: none;
+  background: transparent;
+  color: #8b3328;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+/* Collapsible Inspiration Ideas Drawer */
+.ideas-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed #c4ad7e;
+  background: rgba(255, 250, 238, 0.7);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.ideas-toggle:hover {
+  border-color: var(--dnd-red);
+  color: var(--dnd-red);
+}
+.ideas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+.idea-row {
+  display: flex;
+  gap: 5px;
+  align-items: stretch;
+}
+.idea-row .choice-btn {
+  flex: 1;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.idea-fill-btn {
+  padding: 0 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cbb792;
+  background: #fffdf8;
+  color: var(--dnd-red);
+  cursor: pointer;
+  font-size: 13px;
+}
+.idea-fill-btn:hover {
+  background: #fff2d6;
+  border-color: var(--dnd-red);
+}
+
+/* Sheet Attach Button */
+.attach-btn {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid #cbb792;
+  background: #fffdf7;
+  color: #6b4b1e;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.attach-btn:hover {
+  background: #fdf0d5;
+  border-color: var(--dnd-red);
+  color: var(--dnd-red);
+}
+
+/* ============================================================================
+   Pure D&D 5e Handbook Tabletop: 7-Dice Tray, Initiative Strip, Paper Sheet, Notes
+   ============================================================================ */
+
+/* 6-Polyhedral Dice Tray + Left-Page Adv / ปกติ / Dis Bar */
+.dice-tray-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 6px 12px;
+  background: #f5ecda;
+  border-top: 1px solid #d4c39e;
+  font-size: 12.5px;
+}
+.dice-tray-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dice-tray-label {
+  font-weight: 700;
+  color: var(--dnd-red);
+  white-space: nowrap;
+}
+.dice-tray-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.die-chip {
+  padding: 3px 7.5px;
+  border-radius: 5px;
+  border: 1.5px solid #bfa470;
+  background: #fffdf7;
+  color: var(--ink-main);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.die-chip:hover {
+  border-color: var(--dnd-red);
+  background: #fff2d6;
+  color: var(--dnd-red);
+  transform: translateY(-1px);
+}
+.die-chip.die-d20 {
+  background: var(--dnd-red);
+  border-color: var(--dnd-red);
+  color: #fffaf0;
+}
+.die-chip.die-d20:hover {
+  background: #732014;
+  color: #fff;
+}
+
+/* Left-Page Roll Mode Pill Bar (Adv / ปกติ / Dis) beside 6-Dice Tray */
+#roll-mode-bar,
+#roll-mode-bar.roll-mode-bar,
+.dice-tray-bar .roll-mode-bar {
+  display: inline-flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  margin: 0;
+  border-radius: 6px;
+  background: #e9ddc3;
+  border: 1px solid #c7b48b;
+  flex-shrink: 0;
+}
+.roll-mode-pill {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.25;
+  transition: background-color 0.13s ease, color 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease;
+}
+.roll-mode-pill:hover:not(.active) {
+  color: var(--dnd-red);
+  background: rgba(255, 253, 248, 0.6);
+}
+.roll-mode-pill.active,
+.roll-mode-pill[data-roll-mode="normal"].active,
+.roll-mode-pill.normal.active {
+  background: #fffdf7;
+  border-color: #bfa470;
+  color: #2b1d14;
+  box-shadow: 0 1px 3px rgba(43, 29, 20, 0.14);
+}
+.roll-mode-pill[data-roll-mode="adv"].active,
+.roll-mode-pill.adv.active {
+  background: linear-gradient(180deg, #2f6c49 0%, #245639 100%);
+  border-color: #c2a052;
+  color: #f6fbf7;
+  box-shadow: 0 1px 4px rgba(36, 86, 57, 0.3);
+}
+.roll-mode-pill[data-roll-mode="dis"].active,
+.roll-mode-pill.dis.active {
+  background: linear-gradient(180deg, #8b231d 0%, #6b1712 100%);
+  border-color: #4f100c;
+  color: #fff6f0;
+  box-shadow: 0 1px 4px rgba(107, 23, 18, 0.3);
+}
+
+.dice-auto-dm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.dice-auto-dm input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--dnd-red);
+}
+
+/* Pending Check Banner */
+.pending-check-box {
+  padding: 8px 14px;
+  background: #fcf3dc;
+  border-top: 1.5px solid var(--dnd-gold);
+}
+
+/* ============================================================================
+   Option 3: Auto Read-Only Initiative Block Strip (High-Contrast Fixed!)
+   ============================================================================ */
+.encounter-strip {
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #f7ebd4 0%, #efdfc0 100%);
+  border-bottom: 2px solid var(--dnd-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.encounter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dnd-red);
+}
+.block-turn-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #6e1c16 0%, #86251d 100%);
+  border: 1px solid var(--dnd-gold);
+  color: #fdf5e2;
+  font-size: 12.6px;
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(94, 28, 20, 0.16);
+}
+.block-turn-title {
+  color: #fff7e2;
+  font-weight: 700;
+}
+.block-turn-sub {
+  color: #f3dfb6;
+  font-size: 11.8px;
+  font-weight: 500;
+}
+.block-turn-banner strong {
+  color: #ffe7a8;
+  font-weight: 700;
+}
+.block-turn-banner small {
+  color: #f0dbb0;
+  font-weight: 500;
+}
+.encounter-order {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 5px;
+  padding: 2px 1px 2px;
+}
+
+/* Strictly Read-Only Initiative Card (No fake clickable hover lift) */
+.init-card {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #fbf7ee;
+  border: 1.5px solid #cbb792;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--init-active-ink);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.init-name {
+  font-weight: 600;
+  color: inherit;
+}
+.init-card .badge,
+.init-card .init-num,
+.init-card .init-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(198, 171, 108, 0.28);
+  border: 1px solid #b5985c;
+  color: #4a150f;
+}
+
+/* CRITICAL CONTRAST FIX: Razor-sharp dark ink on warm gold-cream for active cards */
+.init-card.active-turn,
+.init-card.in-active-block {
+  background: linear-gradient(180deg, #fdf1d4 0%, var(--init-active-bg) 100%);
+  border: 2px solid var(--init-active-border);
+  color: var(--init-active-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(184, 139, 59, 0.34), 0 2px 8px rgba(123, 31, 26, 0.16);
+}
+.init-card.active-turn .init-name,
+.init-card.in-active-block .init-name {
+  color: var(--init-active-accent);
+  font-weight: 700;
+}
+.init-card.active-turn small,
+.init-card.in-active-block small {
+  color: var(--init-active-accent) !important;
+  font-weight: 600;
+}
+.init-card.active-turn .badge,
+.init-card.in-active-block .badge,
+.init-card.active-turn .init-num,
+.init-card.in-active-block .init-num,
+.init-card.active-turn .init-score,
+.init-card.in-active-block .init-score {
+  background: #f2da9f;
+  border-color: #9e752c;
+  color: #4a120c;
+}
+
+/* Shared Base Status Badge inside Initiative Cards */
+.init-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Active Block Hero: Pending Input ("✏️ ถึงคิวพิมพ์") */
+.init-card.block-pending,
+.init-card.in-active-block.block-pending {
+  background: linear-gradient(180deg, #fdf1d4 0%, #fbeccb 100%);
+  border: 2px solid #7b1f1a;
+  color: #231812;
+  box-shadow: 0 0 0 2px rgba(184, 139, 59, 0.36), 0 2px 8px rgba(123, 31, 26, 0.16);
+}
+.init-card.block-pending .init-status-badge,
+.init-status-badge.badge-pending,
+.init-card.block-pending .turn-status-badge,
+.init-card.block-pending .block-badge {
+  background: #7b1f1a;
+  border: 1px solid #591410;
+  color: #fffaf0;
+}
+
+/* Active Block Hero: Action Queued ("✅ ส่งแผนแล้ว") */
+.init-card.block-ready,
+.init-card.in-active-block.block-ready {
+  background: linear-gradient(180deg, #edf7ee 0%, #e1f1e3 100%);
+  border: 2px solid #2c6143;
+  color: #163322;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(44, 97, 67, 0.16);
+}
+.init-card.block-ready .init-name {
+  color: #163322;
+}
+.init-card.block-ready .badge,
+.init-card.block-ready .init-num,
+.init-card.block-ready .init-score {
+  background: #d2e8d6;
+  border-color: #79ab89;
+  color: #163b25;
+}
+.init-card.block-ready .init-status-badge,
+.init-status-badge.badge-ready,
+.init-card.block-ready .turn-status-badge,
+.init-card.block-ready .block-badge {
+  background: #2c6143;
+  border: 1px solid #1f4730;
+  color: #f4fbf6;
+}
+
+/* Later-Block Hero: Waiting ("⏳ รอคิว") */
+.init-card.waiting-turn {
+  background: #f0e9d9;
+  border: 1.5px solid #cbbda0;
+  color: #5b4e40;
+  opacity: 0.9;
+}
+.init-card.waiting-turn .init-status-badge,
+.init-status-badge.badge-waiting,
+.init-card.waiting-turn .turn-status-badge,
+.init-card.waiting-turn .block-badge {
+  background: #e3d8c2;
+  border: 1px solid #c3b393;
+  color: #54473a;
+  font-weight: 600;
+}
+
+/* Enemy Card with Read-Only HP Pill */
+.init-card.enemy-card,
+.init-card.enemy {
+  border: 1.5px solid #b85d54;
+  background: #faeeec;
+  color: #3a1410;
+}
+.init-card.enemy-card.next-monster {
+  border: 2px solid #9c2920;
+  background: #fae3df;
+  box-shadow: 0 0 0 1px rgba(156, 41, 32, 0.18);
+}
+.init-card.enemy-card .enemy-hp-pill,
+.init-card.enemy-card .init-hp-pill,
+.init-card.enemy-card .hp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f2d5d1;
+  border: 1px solid #c9867d;
+  color: #6e1510;
+  font-size: 11px;
+  font-weight: 700;
+}
+.init-card.defeated,
+.init-card.dead {
+  opacity: 0.5;
+  filter: grayscale(0.55);
+  text-decoration: line-through;
+  background: #e8e2d6;
+  border-color: #bfb5a3;
+  color: #665c50;
+}
+.init-card.defeated .enemy-hp-pill,
+.init-card.defeated .init-hp-pill,
+.init-card.defeated .init-status-badge,
+.init-status-badge.badge-defeated {
+  text-decoration: none;
+  background: #dcd5c8;
+  border: 1px solid #b5ab99;
+  color: #5a5146;
+}
+
+/* Official D&D 5e Paper Character Sheet Layout */
+.paper-sheet-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #f8f0dc, #efe2c4);
+  border: 1.5px solid var(--dnd-gold);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.paper-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.paper-meta-cell {
+  background: rgba(255, 253, 248, 0.8);
+  border-bottom: 1.5px solid #cbb792;
+  padding: 3px 6px;
+  border-radius: 3px 3px 0 0;
+}
+.paper-meta-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+.paper-meta-lbl {
+  font-size: 10px;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.paper-core-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+  align-items: start;
+}
+.paper-abilities-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.paper-ab-shield {
+  background: #fffdf8;
+  border: 1.5px solid #bfa470;
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.paper-ab-shield:hover {
+  border-color: var(--dnd-red);
+  background: #fff6e0;
+  transform: translateY(-1px);
+}
+.paper-ab-name {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dnd-red);
+  line-height: 1.1;
+}
+.paper-ab-mod {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-main);
+  line-height: 1.2;
+}
+.paper-ab-score {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid #cbb792;
+  background: #f6eedb;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.paper-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.paper-combat-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.paper-shield-box {
+  background: #fffdf8;
+  border: 2px solid #bfa470;
+  border-radius: 8px 8px 18px 18px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.paper-shield-box.clickable {
+  cursor: pointer;
+}
+.paper-shield-box.clickable:hover {
+  border-color: var(--dnd-red);
+  background: #fff7e2;
+}
+.paper-shield-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dnd-red);
+  line-height: 1.1;
+}
+.paper-shield-lbl {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.paper-hp-box {
+  background: #fffdf8;
+  border: 1.5px solid #bfa470;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+/* Official Handbook Attacks Table */
+.paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fffdf8;
+  border: 1px solid #d4c39e;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.paper-table th {
+  background: #efe3c6;
+  color: var(--dnd-red);
+  font-size: 11.5px;
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1.5px solid var(--dnd-gold);
+}
+.paper-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e8dcc0;
+  vertical-align: middle;
+}
+.paper-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Clickable Paper Spell Slot Checkboxes */
+.slot-check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1.5px solid var(--arcane);
+  background: var(--arcane);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 4px;
+}
+.slot-check-btn.used {
+  background: #fffdf8;
+  color: var(--ink-light);
+  border-color: #b8a890;
+}
+
+/* Shared Party Notes Tab */
+.notes-textarea {
+  width: 100%;
+  min-height: 190px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cbb792;
+  background: #fffdf8;
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--dnd-red);
+}
+
+@media (max-width: 960px) {
+  .paper-core-grid {
+    grid-template-columns: 1fr;
+  }
+  .paper-abilities-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .paper-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================================================
+   LMoP Page 57 Official Book Stat-Block Character Sheet Style
+   ============================================================================ */
+.lmop-hero-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dnd-red);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+.lmop-hero-sub {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.lmop-vital-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--ink-main);
+  padding: 2px 0;
+}
+.lmop-vital-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lmop-vital-key {
+  font-weight: 700;
+  color: var(--dnd-red);
+}
+
+/* Exact Page 57 6-Column Horizontal Ability Stat Bar */
+.lmop-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 4px 0;
+}
+.lmop-stat-cell {
+  text-align: center;
+  padding: 5px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.lmop-stat-cell:hover {
+  background: rgba(198, 171, 108, 0.25);
+}
+.lmop-stat-lbl {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dnd-red);
+}
+.lmop-stat-val {
+  font-size: 13.5px;
+  color: var(--ink-main);
+  margin-top: 2px;
+}
+.lmop-stat-val strong {
+  color: var(--dnd-red);
+}
+
+/* Book-Typography Trait / Action Entry (like "Quarterstaff. Melee Weapon Attack: ...") */
+.lmop-action-entry {
+  padding: 7px 0;
+  border-bottom: 1px dotted rgba(142, 113, 53, 0.45);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lmop-action-entry:last-child {
+  border-bottom: none;
+}
+.lmop-action-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lmop-action-name {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--ink-main);
+  font-size: 14.5px;
+}
+
+/* ============================================================================
+   Read-Only Right-Page D&D 5e Data Sheet (Printed Stat-Block Reference Look)
+   ============================================================================ */
+.sheet-readonly {
+  cursor: default;
+}
+
+/* Read-Only Header Inspiration & Vitals */
+.badge.insp-readonly {
+  cursor: default;
+  user-select: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.badge.insp-readonly.insp-active {
+  background: linear-gradient(180deg, #f3dc9a, #e2c06b);
+  border-color: #9e7428;
+  color: #3a1f07;
+  box-shadow: 0 1px 4px rgba(142, 113, 53, 0.25);
+}
+.badge.insp-readonly.insp-none {
+  background: rgba(232, 223, 204, 0.65);
+  border-color: #cbbba0;
+  color: var(--ink-light);
+}
+.vitals-readonly {
+  cursor: default;
+}
+.death-save-readonly {
+  cursor: default;
+}
+.readonly-hint-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(94, 28, 20, 0.08);
+  border: 1px solid rgba(142, 113, 53, 0.4);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Read-Only 6-Ability Printed Stat Strip */
+.stat-readonly-strip {
+  cursor: default;
+}
+.sheet-readonly .lmop-stat-cell,
+.sheet-readonly .stat-readonly,
+.stat-readonly {
+  cursor: default !important;
+  border-radius: 2px;
+  border-right: 1px solid rgba(198, 171, 108, 0.42);
+  background: transparent;
+  transition: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.sheet-readonly .lmop-stat-cell:last-child,
+.sheet-readonly .stat-readonly:last-child {
+  border-right: none;
+}
+.sheet-readonly .lmop-stat-cell:hover,
+.sheet-readonly .stat-readonly:hover,
+.stat-readonly:hover {
+  background: transparent !important;
+  border-color: rgba(198, 171, 108, 0.42);
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Read-Only Skills & Saving Throws Printed Rows */
+.skill-readonly-list,
+.save-readonly-list {
+  gap: 2px;
+}
+.sheet-readonly .skill-row,
+.sheet-readonly .skill-readonly,
+.skill-readonly,
+.save-readonly {
+  cursor: default !important;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  border-bottom: 1px dotted rgba(142, 113, 53, 0.38);
+  background: rgba(255, 253, 248, 0.55);
+  transition: none;
+}
+.sheet-readonly .skill-row:nth-child(even),
+.sheet-readonly .skill-readonly:nth-child(even),
+.skill-readonly:nth-child(even) {
+  background: rgba(233, 227, 211, 0.58);
+}
+.sheet-readonly .skill-row:hover,
+.sheet-readonly .skill-readonly:hover,
+.skill-readonly:hover {
+  border-color: transparent !important;
+  border-bottom-color: rgba(142, 113, 53, 0.38) !important;
+  background: rgba(255, 253, 248, 0.55);
+  box-shadow: none !important;
+}
+.sheet-readonly .skill-row:nth-child(even):hover,
+.sheet-readonly .skill-readonly:nth-child(even):hover,
+.skill-readonly:nth-child(even):hover {
+  background: rgba(233, 227, 211, 0.58);
+}
+
+/* Read-Only Weapons, Spells, Features & Equipment Lists */
+.weapon-readonly-list,
+.spell-readonly-list,
+.feature-readonly-list,
+.item-readonly-list {
+  display: flex;
+  flex-direction: column;
+}
+.sheet-readonly .weapon-readonly,
+.weapon-readonly,
+.sheet-readonly .spell-readonly,
+.spell-readonly,
+.sheet-readonly .feature-readonly,
+.feature-readonly,
+.sheet-readonly .item-readonly,
+.item-readonly {
+  cursor: default !important;
+  padding: 8px 4px;
+  border-bottom: 1px dotted rgba(142, 113, 53, 0.48);
+  background: transparent;
+  transition: none;
+}
+.sheet-readonly .weapon-readonly:hover,
+.weapon-readonly:hover,
+.sheet-readonly .spell-readonly:hover,
+.spell-readonly:hover,
+.sheet-readonly .feature-readonly:hover,
+.feature-readonly:hover,
+.sheet-readonly .item-readonly:hover,
+.item-readonly:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.sheet-readonly .weapon-readonly:last-child,
+.sheet-readonly .spell-readonly:last-child,
+.sheet-readonly .feature-readonly:last-child,
+.sheet-readonly .item-readonly:last-child {
+  border-bottom: none;
+}
+
+/* Weapon Reference Row Details & Property Badges */
+.weapon-atk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f4e6c7;
+  border: 1px solid #bfa162;
+  color: var(--dnd-red);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: default;
+}
+.weapon-stats-line {
+  font-size: 13.2px;
+  color: var(--ink-main);
+  margin-top: 3px;
+  line-height: 1.48;
+}
+.weapon-desc {
+  font-size: 12.6px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.weapon-props,
+.weapon-prop-list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.weapon-prop-tag,
+.prop-badge,
+.spell-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(198, 171, 108, 0.22);
+  border: 1px solid rgba(142, 113, 53, 0.48);
+  color: #5b3d16;
+  cursor: default;
+}
+.weapon-prop-tag.prop-light,
+.prop-badge.prop-light {
+  background: #e4f0e8;
+  border-color: #82ae92;
+  color: #1d4a30;
+}
+.weapon-prop-tag.prop-finesse {
+  background: #e4edf5;
+  border-color: #8eaec9;
+  color: #1f4469;
+}
+.weapon-prop-tag.prop-two-handed {
+  background: #f4e7db;
+  border-color: #cca27e;
+  color: #6d3514;
+}
+.weapon-prop-tag.prop-ranged {
+  background: #ececd9;
+  border-color: #b4b483;
+  color: #464819;
+}
+.weapon-prop-tag.prop-versatile {
+  background: #f4ecd5;
+  border-color: #c7b174;
+  color: #614714;
+}
+.weapon-prop-tag.prop-thrown {
+  background: #f4e5df;
+  border-color: #cca091;
+  color: #6a2b1a;
+}
+.weapon-prop-tag.prop-melee,
+.weapon-prop-tag.prop-other {
+  background: #eee7d7;
+  border-color: #c2b498;
+  color: #524538;
+}
+
+/* Spell Reference Row Details */
+.spell-level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--arcane-soft);
+  border: 1px solid #9ab5dc;
+  color: var(--arcane);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: default;
+}
+.spell-meta {
+  font-size: 12.2px;
+  color: #5c4b39;
+  margin-top: 2px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.spell-desc {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.feature-uses-badge {
+  cursor: default;
+}
+
+.dual-wield-tip,
+.sheet-readonly-note {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #f5eedb;
+  border: 1px solid #d4bf92;
+  border-left: 3px solid var(--dnd-gold-dark);
+  font-size: 12.5px;
+  color: #4a3924;
+  line-height: 1.45;
+}
+
+/* Keep explicit paper-sheet controls interactive inside .sheet-readonly */
+.sheet-readonly button {
+  cursor: pointer;
+}
+
+/* Handout Preview Grid */
+.handout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.handout-card {
+  padding: 12px;
+  background: var(--bg-readaloud);
+  border: 1px solid #cbb792;
+  border-left: 3px solid var(--dnd-red);
+  border-radius: 3px;
+}
+.handout-card-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dnd-red);
+  margin-bottom: 4px;
+}
+.handout-card-desc {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .lmop-stat-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================================
+   Tabletop Handouts Gallery, Chronicle Image Cards & Fullscreen Lightbox
+   ============================================================================ */
+.handout-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.handout-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 12px;
+}
+.handout-thumb-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-readaloud);
+  border: 1px solid #cbb792;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.handout-thumb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(42, 26, 12, 0.22);
+  border-color: var(--dnd-red);
+}
+.handout-thumb-wrap {
+  position: relative;
+  height: 145px;
+  background: #231c17;
+  overflow: hidden;
+  cursor: pointer;
+}
+.handout-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.handout-thumb-wrap.spoiler-locked img {
+  filter: blur(11px) brightness(0.75);
+  transform: scale(1.06);
+}
+.spoiler-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(28, 19, 13, 0.45);
+  color: #fff6e0;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+}
+.handout-thumb-body {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.handout-part-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dnd-gold-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.handout-thumb-actions {
+  display: flex;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Inline Handout Card inside the Story Chronicle */
+.log-entry.handout {
+  align-self: center;
+  width: 100%;
+  max-width: 96%;
+  white-space: normal;
+  padding: 10px 14px;
+  background: var(--bg-readaloud);
+  border: 1.5px solid var(--dnd-gold);
+  border-left: 4px solid var(--dnd-red);
+  border-radius: 6px;
+}
+.chronicle-handout-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.chronicle-handout-img {
+  width: 150px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1.5px solid #9c8150;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(32, 20, 10, 0.22);
+}
+.chronicle-handout-img:hover {
+  border-color: var(--dnd-red);
+}
+
+/* Fullscreen Image Lightbox */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(16, 11, 8, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.lightbox-bar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #f8eed9;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.lightbox-stage {
+  max-width: 1120px;
+  max-height: 78vh;
+  overflow: auto;
+  border: 2px solid var(--dnd-gold);
+  border-radius: 4px;
+  background: #1a1410;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+}
+.lightbox-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  margin: 0 auto;
+  cursor: zoom-in;
+  transition: width 0.2s ease;
+}
+.lightbox-stage img.zoomed {
+  max-width: none;
+  max-height: none;
+  width: 150%;
+  cursor: zoom-out;
+}
+.lightbox-caption {
+  max-width: 1120px;
+  margin-top: 8px;
+  color: #dfd0b4;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ============================================================================
+   Floating Out-of-Character Rules & UI Helper Chat ("❔ ถามวิธีเล่น")
+   ============================================================================ */
+.helper-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 420;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 2px solid var(--dnd-gold);
+  background: linear-gradient(180deg, #7d251a, #54160e);
+  color: #fbf4e3;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 10, 5, 0.48);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.helper-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 10, 5, 0.6);
+  background: linear-gradient(180deg, #912c20, #661b11);
+}
+
+.helper-popup {
+  position: fixed;
+  right: 18px;
+  bottom: 66px;
+  width: min(370px, calc(100vw - 28px));
+  height: min(490px, calc(100vh - 120px));
+  z-index: 430;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  border: 2px solid var(--dnd-gold);
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(12, 7, 3, 0.58);
+  overflow: hidden;
+  animation: fadeSlideIn 0.16s ease;
+}
+.helper-head {
+  padding: 9px 12px;
+  background: linear-gradient(180deg, #361610, #250f0a);
+  color: #f7ebd2;
+  border-bottom: 2px solid var(--dnd-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.helper-sub {
+  font-size: 11px;
+  color: #d6c39e;
+  font-weight: 400;
+}
+.helper-chips {
+  padding: 7px 10px;
+  background: #e6dfd0;
+  border-bottom: 1px solid #cfc2a7;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.helper-chip {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #b8a27b;
+  background: #faf6ec;
+  color: var(--dnd-red);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.helper-chip:hover {
+  background: #fff2d6;
+  border-color: var(--dnd-red);
+}
+.helper-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.helper-msg {
+  padding: 8px 10px;
+  border-radius: 5px;
+  word-break: break-word;
+}
+.helper-msg.bot {
+  background: var(--bg-readaloud);
+  border-left: 3px solid var(--dnd-red);
+  border-top: 1px solid #dfd3ba;
+  border-right: 1px solid #dfd3ba;
+  border-bottom: 1px solid #dfd3ba;
+  color: var(--ink-main);
+}
+.helper-msg.user {
+  align-self: flex-end;
+  max-width: 88%;
+  background: #e3ecf4;
+  border-right: 3px solid var(--arcane);
+  color: #162840;
+}
+.helper-msg .helper-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--dnd-gold-dark);
+  margin-bottom: 3px;
+}
+.helper-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #e8e0cf;
+  border-top: 1.5px solid var(--dnd-gold);
+}
+.helper-form input {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 13.5px;
+}
+
+/* ============================================================================
+   Firebase Persistent Cloud Campaign Lobby & Hero Claim Bar
+   ============================================================================ */
+.cloud-lobby-panel {
+  padding: 16px 18px;
+  background: linear-gradient(180deg, #faf5e8 0%, #f1e8d4 100%);
+  border: 1.5px solid #bfa470;
+}
+.cloud-lobby-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cloud-lobby-head h3 {
+  margin: 0 0 3px;
+  color: var(--dnd-red);
+  font-family: var(--font-display);
+  font-size: 16.5px;
+}
+.cloud-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.cloud-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cloud-avatar,
+.cloud-avatar-fallback {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--dnd-gold);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.cloud-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #efe3c8;
+  font-size: 18px;
+}
+.cloud-google-btn {
+  padding: 10px 18px;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.cloud-invite-banner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #e7f1ea;
+  border: 1px solid #3f7256;
+  border-left: 4px solid #2b5740;
+  color: #162c20;
+  font-size: 13.5px;
+}
+.cloud-empty {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 252, 245, 0.72);
+  border: 1px dashed #c2ac82;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+.cloud-error-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #fbeae7;
+  border: 1px solid #c9756d;
+  border-left: 4px solid var(--dnd-red);
+  color: #5c120e;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.cloud-campaign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cloud-camp-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  border: 1.5px solid #d2be96;
+  border-left: 4px solid var(--dnd-red);
+}
+.cloud-camp-info {
+  flex: 1;
+  min-width: 220px;
+}
+.cloud-camp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cloud-camp-title {
+  font-size: 15px;
+  color: var(--ink-main);
+}
+.cloud-code-chip {
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #f5ebd4;
+  border: 1px solid #c8ad74;
+  color: #5c120e;
+}
+.cloud-role-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.cloud-role-pill.is-host {
+  background: #fbeccb;
+  border: 1px solid #c79a44;
+  color: #5c120e;
+}
+.cloud-role-pill.is-guest {
+  background: #e6eff2;
+  border: 1px solid #4d7b8a;
+  color: #1a3844;
+}
+.cloud-camp-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.cloud-meta-chip {
+  font-weight: 600;
+  color: var(--ink-main);
+}
+.cloud-camp-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cloud-del-btn {
+  opacity: 0.72;
+}
+.cloud-del-btn:hover {
+  opacity: 1;
+  border-color: var(--dnd-red);
+  color: var(--dnd-red);
+}
+
+/* Right-Page Cloud Hero Ownership Claim Bar */
+.cloud-claim-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  background: #f6eedb;
+  border-bottom: 1.5px solid #d2be96;
+  font-size: 12.5px;
+  flex-shrink: 0;
+}
+.claim-status {
+  color: var(--ink-main);
+}
+.claim-status.mine {
+  color: #214e35;
+}
+.claim-status.taken {
+  color: #224856;
+}
+.claim-status.open {
+  color: #6b4312;
+}
+.cloud-room-badge {
+  cursor: pointer;
+}

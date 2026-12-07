@@ -1,0 +1,351 @@
+/* ============================================================================
+   Chronicles of Fate — Official "Lost Mine of Phandelver" Book Theme
+   Modeled directly on Lost Mine of Phandelver.pdf (Pages 6, 14, 57):
+   - Dark walnut DM tabletop surrounding a real 2-page open hardcover book
+   - Weathered stone-linen parchment (#efeae0) with subtle aged mottling
+   - Torn-paper rust watercolor chapter headers
+   - Signature Read-Aloud boxes (2px burgundy vertical rails + 4 corner pins)
+   - Tapered burgundy wedge stat-block rules & curved gold page footers
+   ============================================================================ */
+
+:root {
+  /* Tabletop & Book Paper Surfaces */
+  --bg-desk: #2a211b;
+  --bg-page: #efeae0;
+  --bg-page-warm: #e6dfd0;
+  --bg-readaloud: #f5f0e2;
+  --bg-callout: #e7e7d8;
+  --bg-table-alt: #e9e3d3;
+  --bg-statblock: #f4eee0;
+
+  /* Exact Lost Mine of Phandelver Ink & Accents */
+  --dnd-red: #5e1c14;          /* Book chapter & stat heading burgundy */
+  --dnd-red-bright: #7d251a;   /* Tapered wedge rule & Read-Aloud rails */
+  --dnd-rust: #8f4a37;         /* Watercolor header wash terracotta */
+  --dnd-gold: #c6ab6c;         /* Curved page footer & hairline rule */
+  --dnd-gold-dark: #8e7135;
+  --dnd-gold-soft: rgba(198, 171, 108, 0.3);
+
+  /* Functional Muted Book Inks */
+  --emerald: #2c6143;
+  --emerald-soft: #e3ece2;
+  --arcane: #2b4e82;
+  --arcane-soft: #e4ebf2;
+  --amber: #8a5118;
+  --amber-soft: #f3e8d8;
+  --danger: #8f1d1d;
+  --danger-soft: #f5e2df;
+
+  /* Chat Chronicle & Initiative Tokens (LMoP Hardcover Harmony) */
+  --chat-player-bg: #e6eff2;
+  --chat-player-bg-top: #edf4f7;
+  --chat-player-border: #3b6978;
+  --chat-player-accent: #2c5364;
+  --chat-player-ink: #172a33;
+  --chat-player-meta: #204654;
+
+  --chat-dm-bg: #fbf5e6;
+  --chat-dm-bg-top: #fdf9ee;
+  --chat-dm-border: #d5bf96;
+  --chat-dm-accent: #7b1f1a;
+  --chat-dm-badge-bg: #7b1f1a;
+  --chat-dm-badge-ink: #fdf5e2;
+
+  --init-active-bg: #fbeccb;
+  --init-active-border: #7b1f1a;
+  --init-active-ink: #231812;
+  --init-active-accent: #5c120e;
+
+  /* Typography Ink */
+  --ink-main: #211c17;
+  --ink-muted: #574b3e;
+  --ink-light: #7c6f5e;
+
+  /* Compatibility Aliases */
+  --text-muted: #574b3e;
+  --text-dim: #7c6f5e;
+  --gold-bright: #5e1c14;
+  --gold-main: #8e7135;
+  --crimson-bright: #8f1d1d;
+
+  /* Fonts — Classic Book Serif + Clean Thai */
+  --font-display: 'Cinzel', 'Noto Serif Thai', Georgia, serif;
+  --font-serif-body: 'Noto Serif Thai', Georgia, 'Times New Roman', serif;
+  --font-body: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+
+  /* Subtle Paper Radii & Book Shadows */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-page: 0 12px 36px rgba(10, 6, 3, 0.55), 0 2px 6px rgba(10, 6, 3, 0.35);
+  --shadow-float: 0 14px 36px rgba(12, 7, 3, 0.45);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(168, 122, 72, 0.14), transparent 62%),
+    radial-gradient(ellipse at 50% 100%, rgba(15, 9, 5, 0.55), transparent 70%),
+    var(--bg-desk);
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Muted Antique Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(198, 171, 108, 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: #bfb196;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dnd-gold-dark);
+}
+
+/* Book Chapter Headings */
+h1, h2, h3, h4, .fantasy-title {
+  font-family: var(--font-display);
+  color: var(--dnd-red);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.phb-heading {
+  font-family: var(--font-display);
+  color: var(--dnd-red);
+  font-size: 14.5px;
+  letter-spacing: 0.03em;
+  border-bottom: 1.5px solid var(--dnd-gold);
+  padding-bottom: 3px;
+  margin-bottom: 10px;
+}
+
+/* Signature 5e Tapered Burgundy Wedge Divider (exact Page 57 LMoP style!) */
+.lmop-taper-rule {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 8px 0;
+  background: linear-gradient(90deg, #7a2117 0%, #993424 68%, rgba(153, 52, 36, 0.08) 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border: none;
+}
+
+/* Authentic Weathered Book Page Surface */
+.book-page,
+.ornate-panel {
+  background:
+    radial-gradient(ellipse at 92% 6%, rgba(143, 74, 55, 0.08), transparent 36%),
+    radial-gradient(ellipse at 6% 94%, rgba(180, 152, 98, 0.13), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(94, 28, 20, 0.008) 0px, rgba(94, 28, 20, 0.008) 1px, transparent 1px, transparent 4px),
+    var(--bg-page);
+  border: 1px solid #cfc2a7;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-page);
+  position: relative;
+}
+
+/* Signature Book Callout / Sidebar Box */
+.phb-callout {
+  background: var(--bg-callout);
+  border-top: 2px solid var(--dnd-red-bright);
+  border-bottom: 2px solid var(--dnd-red-bright);
+  border-left: 1px solid #c9cab8;
+  border-right: 1px solid #c9cab8;
+  border-radius: 2px;
+  padding: 9px 13px;
+  color: var(--ink-main);
+  font-size: 13.8px;
+}
+.phb-callout strong {
+  color: var(--dnd-red);
+}
+
+/* Restrained Parchment Book Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #bda982;
+  background: linear-gradient(180deg, #f9f5eb, #eae1cd);
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  font-size: 13.8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.13s ease;
+  text-decoration: none;
+  user-select: none;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--dnd-red);
+  background: #fdfaf2;
+  color: var(--dnd-red);
+  box-shadow: 0 2px 6px rgba(94, 28, 20, 0.12);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #7d251a, #5c1911);
+  border-color: #42110b;
+  color: #fbf5e7;
+  box-shadow: 0 2px 8px rgba(70, 18, 10, 0.25);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #912c20, #6d1f15);
+  border-color: var(--dnd-gold);
+  color: #fff;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #d8ba78, #be9a4d);
+  border-color: #8f6e2d;
+  color: #241608;
+  font-weight: 700;
+}
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e3c889, #caa556);
+  border-color: var(--dnd-red);
+  color: #1f1206;
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #326e4c, #245338);
+  border-color: #1b3f2a;
+  color: #f4faf6;
+}
+.btn-emerald:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3a7e57, #2b6242);
+  color: #fff;
+}
+
+.btn-arcane {
+  background: linear-gradient(180deg, #345c96, #264573);
+  border-color: #1c3457;
+  color: #f5f9ff;
+}
+.btn-arcane:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3e6cad, #2e5287);
+  color: #fff;
+}
+
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+.btn-xs { padding: 2px 7px; font-size: 12px; }
+
+/* Inputs */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: #faf6ec;
+  border: 1px solid #c2b293;
+  border-radius: var(--radius-sm);
+  color: var(--ink-main);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 8px 11px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--dnd-red);
+  box-shadow: 0 0 0 2px rgba(94, 28, 20, 0.12);
+}
+
+/* Tooltips */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 260px;
+  white-space: normal;
+  background: #241a13;
+  color: #f8f1e2;
+  border: 1px solid var(--dnd-gold);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: var(--shadow-float);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(198, 171, 108, 0.22);
+  border: 1px solid rgba(142, 113, 53, 0.45);
+  color: var(--dnd-red);
+}
+.badge-green {
+  background: var(--emerald-soft);
+  border-color: #93b8a0;
+  color: var(--emerald);
+}
+.room-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: rgba(255, 248, 232, 0.1);
+  border: 1px solid rgba(198, 171, 108, 0.45);
+  color: #f4e2b8;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.room-badge:hover {
+  background: rgba(255, 248, 232, 0.2);
+}
+
+.gold-divider {
+  border: none;
+  border-top: 1px solid var(--dnd-gold);
+  margin: 12px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

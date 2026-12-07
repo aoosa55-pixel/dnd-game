@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เหมืองลับแห่งแฟนเดลเวอร์ (Lost Mine of Phandelver) — D&amp;D 5e ภาษาไทย</title>
+
+  <!-- Classic Handbook Serif + Clean Thai Readability Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- D&D 5e Handbook Parchment Theme -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- Firebase Modular Web SDK v11 loads via js/engine/firebase-sync.js -->
+</head>
+<body>
+  <!-- CLEAN HANDBOOK TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-crest">🐉</div>
+      <div class="brand-text">
+        <h1>Chronicles of Fate</h1>
+        <span>โต๊ะผจญภัย D&amp;D 5e ตามคู่มือ Handbook</span>
+      </div>
+    </div>
+
+    <div class="topbar-center" id="topbar-room-slot"></div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="btn-top-rules">📚 กฎ 5e ฉบับย่อ</button>
+      <button class="btn btn-sm" id="btn-top-settings">⚙️ ตั้งค่า DM</button>
+      <button class="btn btn-sm" id="btn-top-mute" title="เปิด/ปิดเสียง">🔊</button>
+      <button class="btn btn-sm" id="btn-top-lobby">🏰 หน้าหลัก</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LOBBY -->
+  <main id="view-lobby" class="view-screen"></main>
+
+  <!-- VIEW 2: STEP-BY-STEP CHARACTER CREATOR -->
+  <section id="view-creator" class="view-screen hidden"></section>
+
+  <!-- VIEW 3: PURE D&D 5E HANDBOOK 2-PAGE TABLETOP -->
+  <section id="view-arena" class="view-screen hidden">
+    <div class="arena-spread">
+      <!-- LEFT PAGE: STORYTELLING TABLE, AUTO INITIATIVE BLOCK TRACKER & 6-DICE TRAY -->
+      <article class="book-page book-col">
+        <div class="page-header">
+          <h3>📖 บันทึกการผจญภัย &amp; Dungeon Master</h3>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="btn btn-xs" id="btn-open-handouts" title="กางแผนที่และภาพประกอบจากหนังสือ (Handouts)">🖼️ ภาพ &amp; แผนที่</button>
+          </div>
+        </div>
+
+        <div class="scene-banner" id="dm-scene-banner"></div>
+
+        <!-- Theater-of-the-Mind Initiative & Encounter Tracker (Only visible when combat/encounter is active) -->
+        <div class="encounter-strip hidden" id="encounter-strip"></div>
+
+        <!-- Main Story Chronicle -->
+        <div class="chronicle-feed" id="dm-chronicle-feed"></div>
+
+        <!-- Pending Dice Check from DM (No scripted choice menu!) -->
+        <div class="pending-check-box hidden" id="dm-pending-check"></div>
+
+        <!-- Party Action Queue (Collaborative planning for multiplayer / multi-hero) -->
+        <div class="party-queue-box hidden" id="dm-party-queue-box"></div>
+
+        <!-- Authentic 6-Polyhedral D&D Player Dice Tray + Adv / ปกติ / Dis -->
+        <div class="dice-tray-bar" id="dice-tray-bar">
+          <div class="dice-tray-group">
+            <span class="dice-tray-label">🎲 ถาดเต๋า:</span>
+            <div class="dice-tray-buttons">
+              <button type="button" class="die-chip" data-tray-die="4">d4</button>
+              <button type="button" class="die-chip" data-tray-die="6">d6</button>
+              <button type="button" class="die-chip" data-tray-die="8">d8</button>
+              <button type="button" class="die-chip" data-tray-die="10">d10</button>
+              <button type="button" class="die-chip" data-tray-die="12">d12</button>
+              <button type="button" class="die-chip die-d20" data-tray-die="20">d20</button>
+            </div>
+          </div>
+          <div class="roll-mode-bar" id="roll-mode-bar" role="group" aria-label="โหมดทอย d20">
+            <button type="button" class="roll-mode-pill" data-roll-mode="adv" title="ได้เปรียบ (Advantage): ทอย 2d20 เลือกค่าสูงสุด">⬆️ Adv</button>
+            <button type="button" class="roll-mode-pill active" data-roll-mode="normal" title="ทอยปกติ (1d20)">ปกติ</button>
+            <button type="button" class="roll-mode-pill" data-roll-mode="dis" title="เสียเปรียบ (Disadvantage): ทอย 2d20 เลือกค่าต่ำสุด">⬇️ Dis</button>
+          </div>
+          <label class="dice-auto-dm" title="ส่งผลทอยลูกเต๋าจากถาดไปให้ AI DM เล่าผลต่อทันที">
+            <input type="checkbox" id="chk-roll-to-dm" checked />
+            <span>ส่งผลทอยให้ DM</span>
+          </label>
+        </div>
+
+        <!-- Freeform Tabletop Action Composer -->
+        <form class="creative-composer" id="dm-action-form">
+          <div class="composer-toolbar">
+            <button type="button" class="composer-speaker" id="composer-speaker-btn" title="คลิกเพื่อสลับตัวละครที่จะลงมือทำ">🛡️ ตัวละคร</button>
+            <div class="intent-pills" id="composer-intent-pills">
+              <button type="button" class="intent-pill active" data-intent="do">🎭 ลงมือทำ</button>
+              <button type="button" class="intent-pill" data-intent="say">🗣️ พูดในบท</button>
+              <button type="button" class="intent-pill" data-intent="ask">❓ ถาม DM</button>
+            </div>
+            <button type="button" class="queue-toggle-btn" id="composer-queue-toggle" title="สลับระหว่างส่งให้ DM ทันที กับ รวมแผนทั้งปาร์ตี้ก่อนส่ง">⚡ ส่งทันที</button>
+          </div>
+          <div class="composer-row">
+            <textarea id="dm-action-input" rows="2" placeholder="พิมพ์เล่าอย่างอิสระว่าตัวละครของคุณจะทำอะไร... (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)"></textarea>
+            <button type="submit" class="btn btn-primary composer-send-btn" id="dm-send-btn">ส่งให้ DM</button>
+          </div>
+        </form>
+        <div class="book-page-footer">
+          <span class="page-num">6</span>
+          <span id="footer-left-title">LOST MINE OF PHANDELVER • CHRONICLES OF FATE</span>
+        </div>
+      </article>
+
+      <!-- RIGHT PAGE: OFFICIAL D&D 5E PAPER CHARACTER SHEET & PARTY NOTES / HANDBOOK -->
+      <article class="book-page book-col">
+        <div class="book-page-tabs">
+          <button class="book-tab-btn active" id="tab-btn-sheet">📜 ใบตัวละคร D&amp;D 5e</button>
+          <button class="book-tab-btn" id="tab-btn-notes">📓 สมุดโน้ตปาร์ตี้ &amp; คู่มือ 5e</button>
+        </div>
+
+        <!-- TAB PANE A: OFFICIAL PAPER-STYLE D&D 5E CHARACTER SHEET -->
+        <div class="tab-pane" id="pane-sheet">
+          <div id="cloud-hero-claim-bar" class="cloud-claim-bar hidden"></div>
+          <div id="sheet-panel" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;"></div>
+        </div>
+
+        <!-- TAB PANE B: SHARED PARTY NOTES & HANDBOOK QUICK REFERENCE -->
+        <div class="tab-pane hidden" id="pane-notes">
+          <div id="notes-panel" class="page-scroll"></div>
+        </div>
+        <div class="book-page-footer">
+          <span>APPENDIX: ADVENTURER STAT SHEET &amp; JOURNAL</span>
+          <span class="page-num">7</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FLOATING OUT-OF-CHARACTER HELPER CHAT (UI & D&D 5e RULES COACH) -->
+  <button type="button" class="helper-fab" id="helper-fab" title="ถามวิธีใช้ปุ่มหรือกฎ D&D 5e (แชทส่วนตัว ไม่รกเนื้อเรื่องหลัก)">
+    ❔ ถามวิธีเล่น
+  </button>
+  <aside class="helper-popup hidden" id="helper-popup" aria-label="ผู้ช่วยสอนเล่น D&D 5e">
+    <div class="helper-head">
+      <div>
+        <strong>🧙‍♂️ ผู้ช่วยสอนเล่น &amp; วิธีใช้ปุ่ม</strong>
+        <div class="helper-sub">แชทส่วนตัว • ไม่ปนกับเนื้อเรื่องหลัก</div>
+      </div>
+      <button type="button" class="btn btn-xs" id="helper-close-btn">✕</button>
+    </div>
+    <div class="helper-chips" id="helper-chips">
+      <button type="button" class="helper-chip" data-hq="ปุ่มต่างๆ บนหน้าจอใช้ยังไง?">🧭 ปุ่มต่างๆ ใช้ยังไง?</button>
+      <button type="button" class="helper-chip" data-hq="AC, DC และ Advantage คืออะไร?">🎲 AC / DC / Adv?</button>
+      <button type="button" class="helper-chip" data-hq="เวทมนตร์และช่องเวทใช้ยังไง?">✨ เวท &amp; ช่องเวท?</button>
+      <button type="button" class="helper-chip" data-hq="ตัวละครของฉันตอนนี้ทำอะไรได้บ้าง?">⚔️ ตัวฉันทำอะไรได้บ้าง?</button>
+    </div>
+    <div class="helper-feed" id="helper-feed"></div>
+    <form class="helper-form" id="helper-form">
+      <input type="text" id="helper-input" placeholder="ถามได้หมด เช่น ปุ่มรวมแผนคืออะไร? ทอยยังไง?..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-xs">ถาม</button>
+    </form>
+  </aside>
+
+  <!-- DATA MODULES (Translated from DnD_BasicRules_2018.pdf & Lost Mine of Phandelver.pdf) -->
+  <script defer src="js/data/rules-th.js"></script>
+  <script defer src="js/data/spells-th.js"></script>
+  <script defer src="js/data/monsters-th.js"></script>
+  <script defer src="js/data/lmop-campaign-th.js"></script>
+  <script defer src="js/data/sample-adventure.js"></script>
+
+  <!-- CORE ENGINES (Pure Tabletop 5e — No BG3 Grid Bot!) -->
+  <script defer src="js/engine/dice.js"></script>
+  <script defer src="js/engine/character.js"></script>
+  <script defer src="js/engine/dm-engine.js"></script>
+  <script defer src="js/engine/multiplayer.js"></script>
+  <script type="module" src="js/engine/firebase-sync.js"></script>
+
+  <!-- UI CONTROLLERS -->
+  <script defer src="js/ui/sheet.js"></script>
+  <script defer src="js/ui/creator.js"></script>
+  <script defer src="js/ui/app.js"></script>
+</body>
+</html>
